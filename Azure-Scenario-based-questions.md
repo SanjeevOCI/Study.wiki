@@ -200,3 +200,71 @@ You need to monitor and troubleshoot network traffic in a VNet.
 ---
 
 These scenario-based questions cover a wide range of Azure networking components and their practical use cases, helping to assess both theoretical knowledge and hands-on experience.
+
+---
+
+Azure Networking Scenario-Based Questions with Answers
+
+1. Internet Access & NAT Gateway
+Q: Your Azure VM in a private subnet needs to access the internet but shouldn’t be accessible from outside. How will you configure this?
+A: Attach a NAT Gateway to the subnet. This allows outbound internet access while keeping inbound access blocked. Ensure NSG allows outbound traffic.
+
+Q: What is the difference between NAT Gateway and a Public IP associated with a VM?
+A: NAT Gateway provides outbound-only internet access for multiple resources in a subnet. Associating a Public IP gives both inbound and outbound access to that specific VM.
+
+2. VPN Gateway & ExpressRoute
+Q: Your on-premises data center needs to connect securely to Azure. Explain how you would choose between VPN Gateway and ExpressRoute.
+A: Use VPN Gateway for cost-effective, quick setup over the internet. Use ExpressRoute for high performance, dedicated private connection with higher SLAs.
+
+Q: How would you set up active-active VPN Gateway for high availability?
+A: Enable active-active configuration in VPN Gateway and configure BGP routing with multiple on-premises devices.
+
+3. Service Endpoints & Private Endpoints
+Q: Your app service in one VNet needs to access Azure Storage securely. Which option would you use: Service Endpoint or Private Endpoint?
+A: Use Private Endpoint for enhanced security as it maps a private IP within the VNet directly to the Azure Storage service.
+
+Q: Can you explain a scenario where Private Link causes DNS resolution issues and how you'd troubleshoot it?
+A: If custom DNS is used but not configured to resolve the privatelink FQDN, the service won’t resolve. Use Azure Private DNS Zone and link it to the VNet to fix.
+
+4. NSG & Azure Firewall
+Q: How would you restrict traffic between two subnets within a VNet?
+A: Apply NSGs on each subnet with rules to allow or deny traffic between them based on IP, port, and protocol.
+
+Q: NSG is allowing traffic but the VM is not reachable. How do you troubleshoot?
+A: Check if the UDRs are misrouted, VM firewall rules, or if there is a conflict with Azure Firewall or appliance blocking traffic.
+
+5. User-Defined Routes (UDR)
+Q: You have an Azure Firewall in a hub VNet. How will you ensure all traffic from spoke VNets passes through it?
+A: Configure UDRs in spoke VNets with next hop as Azure Firewall IP. Use VNet peering with traffic forwarding enabled.
+
+Q: Can you create a route that overrides the system route to the internet?
+A: Yes. UDR with 0.0.0.0/0 can override system default route if set with a next hop to NVA or Firewall.
+
+6. VNet Peering & Global Peering
+Q: Two VNets in different subscriptions and regions need to communicate. How would you implement that?
+A: Use Global VNet Peering and ensure both subscriptions have permissions to establish peering. Configure necessary NSG and route rules.
+
+Q: Can you route traffic from VNet A to VNet C via VNet B using peering?
+A: No, transitive peering is not supported. Use a hub VNet or Route Server with NVA for transit routing.
+
+7. Azure Route Server / NVA Integration
+Q: Your Azure deployment needs dynamic BGP routing with a third-party NVA. How would you architect that in Azure?
+A: Deploy Azure Route Server in the VNet and establish BGP session with the NVA. Ensure subnet for Route Server is /27 and not used by any other resource.
+
+Q: Can you integrate Azure Route Server with a VPN appliance?
+A: Yes, if the VPN appliance supports BGP. You can advertise prefixes dynamically without static UDR updates.
+
+8. Load Balancer & Application Gateway
+Q: Design a solution where your web app is protected using WAF and supports session persistence.
+A: Use Azure Application Gateway with WAF enabled and cookie-based affinity for session persistence.
+
+Q: How do you configure end-to-end SSL using Application Gateway?
+A: Upload SSL certificate to the gateway, enable HTTPS listener, and configure backend pool with HTTPS probes.
+
+9. Hub-and-Spoke Architecture
+Q: How will you implement a secure and scalable hub-and-spoke network in Azure?
+A: Create a hub VNet with shared services (NVA, Firewall, DNS). Peer spoke VNets to the hub. Use NSG, UDR, and route all traffic via hub Firewall for inspection.
+
+10. DNS Resolution Across VNets
+Q: A VM in VNet1 needs to resolve a private link service hosted in VNet2. How will you make DNS work?
+A: Use Azure Private DNS Zone linked to both VNets or set up a custom DNS server that can resolve private endpoint FQDNs.
