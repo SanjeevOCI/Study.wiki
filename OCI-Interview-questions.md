@@ -201,8 +201,8 @@ Here is the **deduplicated list of OCI interview questions** with **concise answ
 
 This concise list removes duplicates and provides clear answers for each question.
 
+---
 
-=======================================================================================================================
 After removing duplicates, we are left with 50 unique OCI interview questions. Here's a refined list of the questions along with concise answers for each:
 
 🔧 Infrastructure & DR
