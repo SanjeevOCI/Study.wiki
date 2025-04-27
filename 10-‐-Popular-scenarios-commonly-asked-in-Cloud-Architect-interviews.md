@@ -226,6 +226,8 @@ Your cloud costs are increasing due to unused resources. How would you optimize 
 
 These scenarios are designed to test your **technical expertise**, **problem-solving skills**, and **architectural decision-making** for both **OCI** and **Azure** platforms.
 
+---
+
 Here are **popular scenarios** commonly asked in **Cloud Architect interviews** across various cloud platforms (AWS, Azure, GCP, OCI):
 
 ---
