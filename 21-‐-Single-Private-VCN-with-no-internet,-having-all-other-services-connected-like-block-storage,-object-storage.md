@@ -32,7 +32,7 @@ The instance can still communicate with:
 **6. Add Route to OCI Services (Optional)**  
 If the instance needs to communicate with OCI services such as Object Storage:
 - Add a route in the private subnet’s route table with:
-  * **Destination CIDR Block:** `all-oci-services-in-oracle-services-network` 
+  * **Destination CIDR Block:** `all-oci-services-in-oracle-services-network` OR `Object Storage`
   * **Target:** Service Gateway  
 
 If no external or service traffic is required, keep only the local VCN route.
