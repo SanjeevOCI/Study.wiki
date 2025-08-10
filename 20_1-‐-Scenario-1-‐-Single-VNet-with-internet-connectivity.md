@@ -46,6 +46,11 @@ The default route for internet traffic is:
 By default, an NSG is created during VM creation (if you choose that option).  
 I will configure **two rules** – one for egress and one for ingress.
 
+⚠ **Important – NSG Priority Concept:**  
+Azure NSG rules have priorities ranging from 100 to 4096 (lower number = higher priority).  
+The default inbound NSG rule is **Deny All Inbound** at a low priority (high number).  
+To allow inbound SSH (port 22) or RDP (port 3389) traffic, I must create a rule with **higher priority (lower number)** than the default deny rule so that my allow rule is evaluated first.
+
 Egress --> By default, Azure allows all outbound traffic. I can keep this as-is unless there’s a security need to restrict it.
 
 * **Egress Rule:**
@@ -58,6 +63,7 @@ Ingress --> I will create an inbound rule to allow management access and optiona
 * **Ingress Rule:**
   * If accessing the instance via SSH (Linux), allow TCP port **22**
   * If accessing via RDP (Windows), allow TCP port **3389**
+  * **Priority:** Set to a lower value (e.g., 100) so it overrides the default deny
   * Restrict the source to your specific laptop/desktop’s **public IP** for security
   * If the application needs to be accessible over the internet (web traffic), allow **port 80 (HTTP)** and/or **443 (HTTPS)**
   * Source CIDR for public web access: `0.0.0.0/0`
@@ -66,7 +72,7 @@ Ingress --> I will create an inbound rule to allow management access and optiona
 
 **Default NSG Rules in Azure:**  
 - **Default Inbound:**
-  - Deny all inbound by default (you must explicitly allow)
+  - Deny all inbound by default (priority higher number, so can be overridden by your custom allow rule with lower number)
 - **Default Outbound:**
   - Allow all outbound by default
 
