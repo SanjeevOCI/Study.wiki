@@ -17,6 +17,8 @@ Create a **Resource Group** to logically organize and isolate all related Azure 
 - **No Public IP** assigned to VMs.
 - Subnet not linked to an Internet Gateway (**Azure uses a default internet route unless explicitly overridden**).
 
+If you want a private subnet with no internet, you override this default internet route by replacing it in a custom Route Table.
+
 Create a Route Table
 Go to Azure Portal → Route tables → Create.
 Place it in the same region as your VNet.
