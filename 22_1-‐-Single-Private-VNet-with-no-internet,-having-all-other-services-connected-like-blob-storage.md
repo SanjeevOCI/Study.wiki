@@ -17,6 +17,15 @@ Create a **Resource Group** to logically organize and isolate all related Azure 
 - **No Public IP** assigned to VMs.
 - Subnet not linked to an Internet Gateway (**Azure uses a default internet route unless explicitly overridden**).
 
+Create a Route Table
+Go to Azure Portal → Route tables → Create.
+Place it in the same region as your VNet.
+Add a “Blackhole” Default Route
+Add a route:
+Address prefix: 0.0.0.0/0
+Next hop type: None (blackhole traffic)
+(This drops all internet-bound traffic instead of sending it to Azure’s internet gateway.)
+
 ---
 
 ## 4. Gateway Setup
