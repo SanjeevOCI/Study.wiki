@@ -129,3 +129,16 @@
 
 ## 7) Flow Diagram
 
+[ VM (Private Subnet) ]
+| (TCP 443)
+v
+[ Private Endpoint: Blob ] ---> Microsoft Backbone ---> [ Azure Storage ]
+|
+| (TCP 443 via UDR)
+v
+[ NAT Gateway ] ---> Internet (Outbound only)
+
+- **Blob traffic** → PE private IP (DNS via Private DNS Zone), stays private.  
+- **Updates/repos** → NAT Gateway → Internet (no inbound allowed).  
+
+
