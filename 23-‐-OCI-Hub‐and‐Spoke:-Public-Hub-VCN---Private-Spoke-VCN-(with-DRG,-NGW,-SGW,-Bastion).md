@@ -129,3 +129,30 @@ ping 8.8.8.8                              # should fail (no public internet inbo
 Bookmark interview talking points: DRG transit, gateway roles, secure access with Bastion, scalable hub-and-spoke pattern.
 
 This gives you a polished, complete, and interview-ready blueprint merging both earlier scenarios into a full Hub-and-Spoke with Bastion, DRG, NAT & Service Gateways—and is fully aligned to OCI best practices.
+
+---
+
+### Why NAT Gateway Instead of Internet Gateway for Spoke Outbound?
+1. **Spoke VCN is Private by Design**  
+   - No direct inbound internet connectivity should exist.  
+   - Routing Spoke traffic via Hub → Internet Gateway would expose an inbound path (unless heavily firewalled).
+
+2. **Outbound-Only Security with NAT Gateway**  
+   - NAT Gateway allows only outbound connections initiated by the Spoke VM.  
+   - It drops all unsolicited inbound connections automatically.
+
+3. **OCI Best Practice**  
+   - **Public subnets** → Internet Gateway (controlled inbound/outbound).  
+   - **Private subnets** → NAT Gateway (outbound-only).  
+   - This ensures workloads remain isolated from unsolicited internet traffic.
+
+4. **Consistency with Security Posture**  
+   - Original "Private VCN with No Internet" design used NAT Gateway for controlled outbound.  
+   - Extending the same to Hub-and-Spoke maintains a consistent security posture.
+
+---
+
+### 📌 Interview-Ready Answer:
+> "While we could route Spoke traffic through the Hub’s Internet Gateway, this would technically allow inbound access paths from the internet. Using a NAT Gateway ensures outbound-only traffic from private workloads while maintaining OCI’s recommended security model, aligning with the principle of least exposure."
+
+---
