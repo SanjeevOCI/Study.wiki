@@ -1,15 +1,52 @@
 # OCI Hub & Spoke (DRG): Public Hub + Private Spoke
 
-## Goal
+## **Goal**
 Centralize internet egress & admin in the **Hub VCN**, keep **Spoke VCN** private (no direct internet), while enabling:
-
-- **Object Storage / OSMS** privately (Service Gateway)
-- **OS updates / public repos** via **Hub NAT Gateway**
-- **Admin** via **Bastion** in Hub
+- **Object Storage / OSMS privately** (Service Gateway)
+- **OS updates / public repos via Hub NAT Gateway**
+- **Admin via Bastion in Hub**
 
 ---
 
-## Quick Architecture
+## **Quick Architecture**
+
+                      +--------------------+
+                      |   On-Prem / VPN    |
+                      | (Optional Future)  |
+                      +---------+----------+
+                                |
+                                v
+                         +-------------+
+                         |    DRG      |
+                         | (Transit)   |
+                         +------+------+  
+                                |
+    +---------------------------+---------------------------+
+    |                                                          
+    v                                                          
+
++-------------------+ +-------------------+
+| HUB VCN | | SPOKE VCN |
+| 10.0.0.0/16 | | 10.1.0.0/16 |
+| | | |
+| +-------------+ | | +-------------+ |
+| | Hub-Public |<-------- Admin (SSH/RDP) ---------| | Spoke-Priv | |
+| | 10.0.1.0/24 | | | | 10.1.1.0/24 | |
+| | Bastion | | | | VM (no PIP) | |
+| +-------------+ | | +-------------+ |
+| | | |
+| +-------------+ | | |
+| | Hub-Priv | | | |
+| | 10.0.2.0/24 | | | |
+| | NAT GW ---> IGW -----------------+ | |
+| +-------------+ \ | |
+| \ \ | |
+| +-------------+ \ \ | |
+| | SGW-HUB(opt)|----X (SGW non-transit) X | |
+| +-------------+ +-------------+ |
++-------------------+ | SGW-SPOKE | |
+| (ObjStor) | |
++-------------+ |
 
 Tenancy
 └─ Compartments
