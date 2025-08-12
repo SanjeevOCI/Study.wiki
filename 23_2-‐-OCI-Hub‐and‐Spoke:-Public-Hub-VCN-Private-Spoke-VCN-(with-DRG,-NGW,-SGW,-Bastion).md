@@ -130,7 +130,7 @@ sudo dnf install -y wget       # or: sudo yum install -y wget
 ```
 
 No broad internet (if you limited egress to 443):
-```curl http://example.com:80     # should fail (NSG egress locked to 443)```
+```curl http://example.com:80     # should fail (NSG egress locked to 443)
 
 
 Path sanity:
