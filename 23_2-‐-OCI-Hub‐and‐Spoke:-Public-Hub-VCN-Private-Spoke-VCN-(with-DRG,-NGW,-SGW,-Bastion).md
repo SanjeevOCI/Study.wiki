@@ -141,59 +141,49 @@ curl http://example.com:80     # should fail (NSG egress locked to 443)
 - **Hub NAT subnet RT → 0.0.0.0/0 → IGW**
  
 
-Why NAT GW (when Hub has IGW)?
-NAT GW = outbound-only for private workloads; no unsolicited inbound possible.
-
-Using IGW for Spoke traffic opens inbound paths unless heavily firewalled (breaks “no-internet Spoke” posture).
-
-Best practice: Public subnets → IGW; Private subnets → NAT GW.
-
-Interview soundbite:
-
-“We centralize egress by moving NAT to the Hub and point the Spoke’s 0.0.0.0/0 to the DRG. This preserves the Spoke’s no-internet posture while enabling updates, and aligns with OCI’s gateway semantics.”
-
-Common Pitfalls (and fixes)
-Trying to use Hub SGW for Spoke: Not supported (SGW is not transitive). Create SGW in each VCN that needs private PaaS.
-
-Missing DRG export/import: Spoke won’t see default route. Fix DRG RT + distributions.
-
-Asymmetric routing with an NVA: Ensure return routes in Hub point back to DRG for Spoke CIDR and to IGW for internet.
-
-Wrong route table attached to Spoke subnet: Double-check association.
-
-Security rules too open: Keep Spoke egress TCP/443 only; prefer NSGs for per-VM control.
-
-Interview Nuggets (prove hands-on)
-Gateways are VCN-level (NAT/SGW): create gateway → reference in subnet RT.
-
-DRG provides transit + policy (DRG RTs & distributions) across many VCNs and on-prem.
-
-SGW is non-transitive: every VCN needs its own SGW.
-
-Bastion in Hub Public for admin; Spoke VMs never get public IPs.
-
-Effective routes & flow logs: verify NIC routes and use VCN flow logs.
-
-Egress least privilege: 443 only; switch to NVA/OCI Network Firewall for FQDN/domain allow-listing.
-
-Quick Checklist
-Hub: IGW, NAT GW, DRG (+ optional SGW-HUB), Bastion in Hub-Public
-
-Spoke: SGW-SPOKE, DRG attachment; no IGW
-
-DRG: Export 0.0.0.0/0 (Hub → Spoke), import Spoke CIDR (Spoke → Hub)
-
-Routes (Spoke): all-oci-services… → SGW-SPOKE, 0.0.0.0/0 → DRG
-
-Routes (Hub): Hub-Public → IGW, Hub-Private → NAT GW (+ returns to Spoke CIDR)
-
-Security: Spoke egress TCP/443 to SGW + 0.0.0.0/0; admin from Bastion/VPN only
-
-Validate: oci os ns get, curl ifconfig.me, dnf/yum check-update
-
-That’s the complete merged design: your original Public VCN becomes the Hub, your Private VCN becomes the Spoke, NAT moves to Hub, SGW stays local to each VCN, and Bastion lives in Hub to reach private instances in Spoke.
-
+## Why NAT GW (when Hub has IGW)?
+- **NAT GW** = outbound-only for private workloads; no unsolicited inbound possible.
+- Using **IGW** for Spoke traffic opens inbound paths unless heavily firewalled (breaks “no-internet Spoke” posture).
+- **Best practice**:  
+  - Public subnets → IGW  
+  - Private subnets → NAT GW  
 
 ---
 
-If you want, I can also give you an **ASCII architecture diagram with arrows** showing **Hub → NAT → IGW** and **Spoke → DRG → Hub** for your GitHub wiki so it looks more visual. That will make it even more interview-friendly.
+### Interview Soundbite
+> “We centralize egress by moving NAT to the Hub and point the Spoke’s `0.0.0.0/0` to the DRG.  
+> This preserves the Spoke’s no-internet posture while enabling updates, and aligns with OCI’s gateway semantics.”
+
+---
+
+## Common Pitfalls (and Fixes)
+- **Trying to use Hub SGW for Spoke**: Not supported (SGW is not transitive). Create SGW in each VCN that needs private PaaS.
+- **Missing DRG export/import**: Spoke won’t see default route. Fix DRG RT + distributions.
+- **Asymmetric routing with an NVA**: Ensure return routes in Hub point back to DRG for Spoke CIDR and to IGW for internet.
+- **Wrong route table attached to Spoke subnet**: Double-check association.
+- **Security rules too open**: Keep Spoke egress TCP/443 only; prefer NSGs for per-VM control.
+
+---
+
+## Interview Nuggets (Prove Hands-On)
+- Gateways are **VCN-level** (NAT/SGW): create gateway → reference in subnet RT.
+- DRG provides **transit + policy** (DRG RTs & distributions) across many VCNs and on-prem.
+- SGW is **non-transitive**: every VCN needs its own SGW.
+- Bastion in Hub Public for admin; Spoke VMs never get public IPs.
+- Effective routes & flow logs: verify NIC routes and use VCN flow logs.
+- Egress least privilege: **443 only**; switch to NVA/OCI Network Firewall for FQDN/domain allow-listing.
+
+---
+
+## Quick Checklist
+- **Hub**: IGW, NAT GW, DRG (+ optional SGW-HUB), Bastion in Hub-Public
+- **Spoke**: SGW-SPOKE, DRG attachment; no IGW
+- **DRG**: Export `0.0.0.0/0` (Hub → Spoke), import Spoke CIDR (Spoke → Hub)
+- **Routes (Spoke)**: `all-oci-services… → SGW-SPOKE`, `0.0.0.0/0 → DRG`
+- **Routes (Hub)**: Hub-Public → IGW, Hub-Private → NAT GW (+ returns to Spoke CIDR)
+- **Security**: Spoke egress TCP/443 to SGW + 0.0.0.0/0; admin from Bastion/VPN only
+- **Validate**:
+  ```bash
+  oci os ns get
+  curl ifconfig.me
+  dnf/yum check-update
