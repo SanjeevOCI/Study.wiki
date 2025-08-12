@@ -122,13 +122,16 @@ oci os ns get --region <region>
 oci os bucket list --compartment-id <compartment_ocid> --region <region>
 # Oracle Linux repos via OSMS (private):
 sudo dnf check-update    # or: sudo yum check-update
+```
 
 Outbound updates via Hub NAT (public repos):
-curl https://ifconfig.me       # shows Hub NAT GW public IP
+```curl https://ifconfig.me       # shows Hub NAT GW public IP
 sudo dnf install -y wget       # or: sudo yum install -y wget
+```
 
 No broad internet (if you limited egress to 443):
-curl http://example.com:80     # should fail (NSG egress locked to 443)
+```curl http://example.com:80     # should fail (NSG egress locked to 443)
+```
 
 Path sanity:
 
