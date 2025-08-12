@@ -29,9 +29,6 @@ Tenancy
 ├─ SGW-SPOKE (required for private PaaS access)
 └─ DRG attachment (to Hub’s DRG)
 
-markdown
-Copy
-Edit
 
 ### Key change vs standalone labs:
 - **NAT Gateway** is in the Hub (not in Spoke).
@@ -130,19 +127,14 @@ oci os ns get --region <region>
 oci os bucket list --compartment-id <compartment_ocid> --region <region>
 # Oracle Linux repos via OSMS (private):
 sudo dnf check-update    # or: sudo yum check-update
-Outbound updates via Hub NAT (public repos):
 
-bash
-Copy
-Edit
+Outbound updates via Hub NAT (public repos):
 curl https://ifconfig.me       # shows Hub NAT GW public IP
 sudo dnf install -y wget       # or: sudo yum install -y wget
-No broad internet (if you limited egress to 443):
 
-bash
-Copy
-Edit
+No broad internet (if you limited egress to 443):
 curl http://example.com:80     # should fail (NSG egress locked to 443)
+
 Path sanity:
 
 Spoke VNIC → Effective Routes show:
@@ -205,19 +197,7 @@ Validate: oci os ns get, curl ifconfig.me, dnf/yum check-update
 
 That’s the complete merged design: your original Public VCN becomes the Hub, your Private VCN becomes the Spoke, NAT moves to Hub, SGW stays local to each VCN, and Bastion lives in Hub to reach private instances in Spoke.
 
-yaml
-Copy
-Edit
 
 ---
 
 If you want, I can also give you an **ASCII architecture diagram with arrows** showing **Hub → NAT → IGW** and **Spoke → DRG → Hub** for your GitHub wiki so it looks more visual. That will make it even more interview-friendly.
-
-
-
-
-
-
-
-
-Ask ChatGPT
