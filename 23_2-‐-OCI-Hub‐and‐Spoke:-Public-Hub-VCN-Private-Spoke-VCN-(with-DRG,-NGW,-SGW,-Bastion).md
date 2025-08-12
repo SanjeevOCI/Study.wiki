@@ -1,8 +1,3 @@
-Here’s your content formatted cleanly in Markdown for direct use in your GitHub wiki:
-
-markdown
-Copy
-Edit
 # OCI Hub & Spoke (DRG): Public Hub + Private Spoke
 
 ## Goal
