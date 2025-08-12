@@ -47,7 +47,7 @@ Centralize internet egress & admin in the **Hub VCN**, keep **Spoke VCN** privat
     +-------------------+ | SGW-SPOKE | |
     | (ObjStor) | |
     +-------------+ |
-
+```
 Tenancy
 └─ Compartments
 ├─ Network-Hub
@@ -60,6 +60,7 @@ Tenancy
 ├─ Subnet Spoke-Private 10.1.1.0/24 (VMs, no public IPs)
 ├─ SGW-SPOKE (required for private PaaS access)
 └─ DRG attachment (to Hub’s DRG)
+```
 
 
 ### Key change vs standalone labs:
