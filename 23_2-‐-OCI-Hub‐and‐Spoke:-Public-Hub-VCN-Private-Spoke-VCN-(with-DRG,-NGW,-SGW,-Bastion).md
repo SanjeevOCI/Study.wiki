@@ -134,12 +134,12 @@ No broad internet (if you limited egress to 443):
 curl http://example.com:80     # should fail (NSG egress locked to 443)
 ```
 
-Path sanity:
-Spoke VNIC → Effective Routes show:
-all-oci-services... → SGW-SPOKE
-0.0.0.0/0 → DRG
-
-Hub NAT subnet RT → 0.0.0.0/0 → IGW
+**Path sanity**:
+- **Spoke VNIC → Effective Routes show**:
+  - `all-oci-services... → SGW-SPOKE`
+  - `0.0.0.0/0 → DRG`
+- **Hub NAT subnet RT → 0.0.0.0/0 → IGW**
+ 
 
 Why NAT GW (when Hub has IGW)?
 NAT GW = outbound-only for private workloads; no unsolicited inbound possible.
