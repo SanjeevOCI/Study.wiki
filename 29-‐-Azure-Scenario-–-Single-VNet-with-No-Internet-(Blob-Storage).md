@@ -18,6 +18,7 @@ graph TD
     B --> D[NSG (Restrict inbound/outbound)]
     A --> E[Private Endpoint (Blob Storage)]
     A --> F[NAT Gateway (optional)]
+```
 
 ---
 
