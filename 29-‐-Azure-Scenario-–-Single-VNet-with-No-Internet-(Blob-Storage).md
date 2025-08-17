@@ -1,6 +1,3 @@
-## ✅ **Azure Scenario – Single VNet with No Internet (Blob Storage)**
-
-```markdown
 # Scenario: Single Private VNet with No Internet, Having All Other Services Connected (Blob Storage)
 
 ## Key Points
