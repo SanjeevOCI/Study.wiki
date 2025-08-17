@@ -18,6 +18,7 @@ graph TD
     B --> D[NSG (Restrict inbound/outbound)]
     A --> E[Service Gateway (Object Storage)]
     A --> F[NAT Gateway (optional)]
+```
 
 
 1. First, I will confirm the tenancy, compartment, and region, since these are mandatory details before designing the network. Then, based on the requirement of resources, I will plan my VCN and subnets. As an architect, I should always ask how many services we need to create inside the VCN. Based on that, I will plan the CIDR block.
