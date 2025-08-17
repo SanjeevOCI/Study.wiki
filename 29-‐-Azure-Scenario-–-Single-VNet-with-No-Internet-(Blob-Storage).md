@@ -11,8 +11,7 @@
 
 ## Architecture (Mermaid)
 
-```mermaid
-graph TD
+```
     A[VNet 10.0.0.0/16] --> B[Subnet 10.0.0.0/24]
     B --> C[VM (Private IP only)]
     B --> D[NSG (Restrict inbound/outbound)]
