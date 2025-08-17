@@ -1,6 +1,3 @@
-
----
-
 ## ✅ **Azure Scenario – Single VNet with No Internet (Blob Storage)**
 
 ```markdown
