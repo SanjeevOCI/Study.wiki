@@ -41,4 +41,4 @@ A config file (`/etc/ssh/sshd_config.d/50-cloud-init.conf`) contained `PasswordA
 ---
 
 ### Result
-Password authentication for `root` and
+Password authentication for `root` and `opc` works as expected.
