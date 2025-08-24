@@ -33,6 +33,10 @@ A config file (`/etc/ssh/sshd_config.d/50-cloud-init.conf`) contained `PasswordA
     ```
 
 4. **Test SSH login with password.**
+    ```
+    ssh root@129.213.108.202
+    ssh opc@129.213.108.202
+    ```
 
 ---
 
