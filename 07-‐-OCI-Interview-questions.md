@@ -37,7 +37,7 @@ Here is the **deduplicated list of OCI interview questions** with **concise answ
 
 ### **6. Two types of attachments for Block Volume?**
 - **Paravirtualized**: Easier setup, Linux-only, slightly lower performance.
-- **iSCSI**: Higher performance, supports Linux and Windows, requires manual configuration.
+- **iSCSI (eye-scuzzy)**: Higher performance, supports Linux and Windows, requires manual configuration.
 
 ---
 
